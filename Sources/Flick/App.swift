@@ -21,8 +21,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private lazy var session = SwitchingSession(presentation: overlay)
     private lazy var hotkeys = HotkeyMonitor { [weak self] in self?.session.handle($0) ?? false }
     private var statusItem: NSStatusItem?
-    /// Nil until the button has shown the current permission, so a launch with Accessibility off still sets the warning icon.
-    private var displayedAccessibility: Bool?
     private var welcome: NSWindow?
     private var setupTimer: Timer?
 
@@ -211,7 +209,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             hotkeys.start()
         }
         if permissions.shortcutReady != hotkeys.isInstalled { permissions.shortcutReady = hotkeys.isInstalled }
-        updateStatusIcon()
+        if let button = statusItem?.button {
+            MenuBarIcon.update(button, accessibilityGranted: accessibility)
+        }
         updateSetupPolling()
     }
 
@@ -249,17 +249,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             )
             return menuBar.intersects(frame)
         }
-    }
-
-    private func updateStatusIcon() {
-        guard let button = statusItem?.button else { return }
-        guard displayedAccessibility != permissions.accessibility else { return }
-        displayedAccessibility = permissions.accessibility
-        let symbol = permissions.accessibility ? "square.on.square" : "exclamationmark.square"
-        let base = NSImage(systemSymbolName: symbol, accessibilityDescription: "Flick")
-        let image = base?.withSymbolConfiguration(.init(pointSize: 13, weight: .medium)) ?? base
-        image?.isTemplate = true
-        button.image = image
     }
 
     private func installMainMenu() {
