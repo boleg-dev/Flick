@@ -4,7 +4,7 @@
 
 <h1 align="center">Flick</h1>
 
-<p align="center">A macOS window switcher with previews.</p>
+<p align="center">A macOS window switcher with previews, that works like in Windows</p>
 
 ## Install
 
