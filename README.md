@@ -57,3 +57,9 @@ open Flick.app
 ```
 
 Maintainers can follow the [release guide](docs/RELEASING.md) to sign and publish a DMG.
+
+## License and branding
+
+Flick’s source code is available under the [MIT License](LICENSE). You can use, modify and distribute the code, including commercially, as long as you keep the copyright and license notices.
+
+All rights to the [Flick name and logo](BRANDING.md) are reserved. If you publish a fork, use your own name and logo unless you have written permission.

@@ -28,6 +28,7 @@ bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist")
 version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist")
 /usr/libexec/PlistBuddy -c "Add CFBundleVersion string $version" "$plist"
 cp "$output_dir/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+cp LICENSE BRANDING.md "$APP/Contents/Resources/"
 
 codesign --force --sign "$IDENTITY" --identifier "$bundle_id" "${SIGNING_OPTIONS[@]}" \
   "$APP/Contents/MacOS/Flick"
