@@ -120,8 +120,8 @@
   text-shadow: 0 .4cqw 2cqw #0005;
   background: linear-gradient(transparent 46%, #13122088), url('fuji.webp') center 40%/cover;
 }
-.win h2, .win p { margin: 0; }
-.fuji-photo h2, .kyoto-photo h2 {
+.win p { margin: 0; }
+.fuji-photo .window-title, .kyoto-photo .window-title {
   font: 500 8.6cqw/1.1 'Iowan Old Style', 'Baskerville', Georgia, serif;
   letter-spacing: -.05em;
 }
@@ -129,7 +129,7 @@
   background: linear-gradient(transparent 42%, #22141180), url('kyoto.webp') center 56%/cover;
   padding: 6cqw;
 }
-.kyoto-photo h2 { font-size: 8.4cqw; }
+.kyoto-photo .window-title { font-size: 8.4cqw; }
 .notes .toolbar, .finder .toolbar {
   height: 12.5cqw;
   gap: 4cqw;
@@ -158,7 +158,7 @@
   margin: 1cqw auto 4cqw;
   text-align: center;
 }
-.note h2 { font-size: 7cqw; line-height: 1.15; letter-spacing: -.038em; }
+.note .window-title { font-size: 7cqw; font-weight: 700; line-height: 1.15; letter-spacing: -.038em; }
 .note p { margin-top: 1.3cqw; color: #888; }
 .note ul { list-style: none; padding: 0; margin: 4cqw 0; }
 .note li { display: flex; align-items: center; gap: 2.4cqw; margin-bottom: 1.6cqw; }

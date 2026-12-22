@@ -4,13 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Flick — Alt-Tab for Mac</title>
-  <meta name="description" content="Switch between individual Mac windows, even within the same app. Try Flick in your browser or download it free for macOS.">
+  <title>Flick Alt-Tab for Mac</title>
+  <meta name="description" content="Flick is a free Mac window switcher with Windows-style Alt-Tab. Use Option-Tab to preview and switch between individual windows, even within the same app.">
+  <link rel="canonical" href="https://boleg-dev.github.io/Flick/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flick Alt-Tab for Mac">
+  <meta property="og:description" content="Switch between individual Mac windows with Option-Tab, even within the same app. Try the interactive demo or download Flick for free.">
+  <meta property="og:url" content="https://boleg-dev.github.io/Flick/">
+  <meta property="og:image" content="https://boleg-dev.github.io/Flick/icon.png">
+  <meta property="og:image:alt" content="Flick app icon">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://boleg-dev.github.io/Flick/#app",
+    "name": "Flick",
+    "url": "https://boleg-dev.github.io/Flick/",
+    "description": "Flick is a free Mac window switcher with Windows-style Alt-Tab. Use Option-Tab to preview and switch between individual windows, even within the same app.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14 or later",
+    "processorRequirements": "Apple silicon or Intel",
+    "image": "https://boleg-dev.github.io/Flick/icon.png",
+    "downloadUrl": "https://github.com/boleg-dev/Flick/releases/latest/download/Flick.dmg",
+    "sameAs": "https://github.com/boleg-dev/Flick",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Switch between individual windows with Option-Tab",
+      "Cycle through windows of the current app with Option and backtick",
+      "Preview windows before switching"
+    ]
+  }
+  </script>
   <link rel="icon" href="icon.png">
   <link rel="preload" href="wallpaper.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="windows.css">
-  <script defer src="windows.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="windows.css?v=2">
+  <script defer src="windows.js?v=2"></script>
   <script defer src="app.js?v=feedback"></script>
 </head>
 <body>
@@ -110,12 +141,12 @@
           <span>to switch</span>
         </button>
         <div id="switcher" class="switcher" role="group" aria-label="Flick window previews">
-          <div id="previews"></div>
+          <div id="previews" data-nosnippet></div>
         </div>
-        <div class="workspace" id="workspace"></div>
+        <div class="workspace" id="workspace" data-nosnippet></div>
         <div class="dock" id="dock" role="group" aria-label="Dock"></div>
         <div id="shade" class="shade"></div>
-        <div class="sr-only" role="status" id="status"></div>
+        <div class="sr-only" role="status" id="status" data-nosnippet></div>
       </div>
     </section>
 
@@ -123,7 +154,7 @@
       <div>
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#flick"/></svg>
         <h2>Find the right window.</h2>
-        <p>Have multiple windows open in the same app? Switch to each one separately.</p>
+        <p>Have multiple windows open in the same app? Flick lets you switch to each one separately.</p>
       </div>
       <div>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -140,6 +171,25 @@
         <h2>Free, fast, open-source.</h2>
         <p>Full features, none of the caveats.<br><a href="https://github.com/boleg-dev/Flick">View the source on GitHub</a></p>
       </div>
+    </section>
+    <section class="faq" aria-labelledby="questions">
+      <h2 id="questions">Questions about Flick</h2>
+      <details id="command-tab">
+        <summary>How does Flick compare to Command-Tab?</summary>
+        <p>Flick is a free Mac window switcher that works like Alt-Tab on Windows. Command-Tab switches between apps. With Flick, Option-Tab lets you choose individual windows on your current desktop, including two different Safari windows.</p>
+      </details>
+      <details id="same-app">
+        <summary>How do I switch between windows of the same app?</summary>
+        <p>In Flick, hold Option and tap the backtick key (<kbd>`</kbd>) to cycle through the current app’s windows. Release Option when the window you want is selected.</p>
+      </details>
+      <details id="install">
+        <summary>Which Macs does Flick support?</summary>
+        <p>Flick runs on Apple silicon and Intel Macs with macOS 14 or later. <a href="https://github.com/boleg-dev/Flick/releases/latest/download/Flick.dmg">Download Flick</a>, open the disk image, then drag Flick to Applications.</p>
+      </details>
+      <details id="permissions">
+        <summary>Why does Flick ask for Accessibility and Screen Recording?</summary>
+        <p>Flick needs Accessibility to detect Option-Tab and bring the selected window to the front. Screen Recording is optional. Turn it on for window previews or leave it off to see app icons.</p>
+      </details>
     </section>
   </main>
 </body>

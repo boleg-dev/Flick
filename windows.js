@@ -25,7 +25,7 @@ const notes = `
   </div>
   <div class="note">
     <small>March 18 at 10:32 AM</small>
-    <h2>Japan trip 🇯🇵</h2>
+    <div class="window-title">Japan trip 🇯🇵</div>
     <p>April 3 – 12</p>
     <ul>
       <li class="done">Book flights to Tokyo</li>
@@ -63,13 +63,13 @@ const windows = [
     key: 'fuji', app: 'Safari', title: 'Mount Fuji',
     html: safari('japan.travel', `
       <div class="fuji-photo">
-        <h2>Mount Fuji</h2>
+        <div class="window-title">Mount Fuji</div>
       </div>`)
   },
   {
     key: 'kyoto', app: 'Safari', title: 'A day in Kyoto',
     html: safari('visit.kyoto', `
-      <div class="kyoto-photo"><h2>A day in Kyoto</h2></div>`)
+      <div class="kyoto-photo"><div class="window-title">A day in Kyoto</div></div>`)
   },
   {key: 'notes', app: 'Notes', title: 'Japan trip', html: notes},
   {key: 'finder', app: 'Finder', title: 'Japan', html: finder}

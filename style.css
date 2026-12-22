@@ -158,12 +158,56 @@ button, .download { touch-action: manipulation; -webkit-tap-highlight-color: tra
   color: #555761;
   text-wrap: pretty;
 }
-.features a {
+.features a, .faq a {
   color: #075ecb;
   text-underline-offset: .18em;
   text-decoration-color: #075ecb55;
 }
-.features a:hover { text-decoration-color: currentColor; }
+.features a:hover, .faq a:hover { text-decoration-color: currentColor; }
+.faq {
+  width: min(86vw, 46rem);
+  margin: clamp(24px, 4vw, 54px) 0 3rem;
+  letter-spacing: -.015em;
+}
+.faq h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  margin: 0 0 1.25rem;
+}
+.faq details { border-top: 1px solid #17183620; }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.1rem .25rem 1.1rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-weight: 550;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: #075ecb; }
+.faq summary::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  flex: none;
+  border: solid #61636c;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.faq details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.faq p {
+  max-width: 68ch;
+  margin: -.25rem 1.75rem 1.25rem 0;
+  color: #555761;
+  line-height: 1.55;
+}
+.faq kbd { font: inherit; }
 .display {
   padding: clamp(6px, .7vw, 10px);
   border-radius: clamp(22px, 2.5vw, 38px);
@@ -485,6 +529,7 @@ button, .download { touch-action: manipulation; -webkit-tap-highlight-color: tra
   .preview small { font-size: max(.6rem, 1.18cqw); }
 }
 @media (max-width: 740px) {
+  .faq { width: min(87vw, 25rem); margin-bottom: 1rem; }
   .features {
     grid-template-columns: 1fr;
     max-width: 28rem;
