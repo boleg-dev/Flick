@@ -1,0 +1,20 @@
+# Flick
+
+> Flick is a free, open-source macOS window switcher. It brings Windows-style Alt-Tab to the Mac so you can switch between individual windows, even when several belong to the same app.
+
+Hold Option and tap Tab to cycle through windows on the current desktop. Release Option to switch. Hold Option and tap the backtick key to cycle through windows of the current app only.
+
+Flick runs on Apple silicon and Intel Macs with macOS 14 or later. Accessibility permission lets Flick handle shortcuts and bring the selected window forward. Screen Recording is optional and enables window previews. Without it, Flick shows app icons.
+
+## Get started
+
+- [Interactive demo and FAQ](https://boleg-dev.github.io/Flick/)
+- [Download Flick for Mac](https://github.com/boleg-dev/Flick/releases/latest/download/Flick.dmg)
+- [Installation and keyboard shortcuts](https://github.com/boleg-dev/Flick/blob/main/README.md)
+
+## Project
+
+- [Source code](https://github.com/boleg-dev/Flick)
+- [Release notes](https://github.com/boleg-dev/Flick/releases)
+- [MIT License for the source code](https://github.com/boleg-dev/Flick/blob/main/LICENSE)
+- [Name and logo policy](https://github.com/boleg-dev/Flick/blob/main/BRANDING.md)

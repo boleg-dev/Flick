@@ -158,12 +158,12 @@ button, .download { touch-action: manipulation; -webkit-tap-highlight-color: tra
   color: #555761;
   text-wrap: pretty;
 }
-.features a, .faq a {
+:is(.features, .faq, .license) a {
   color: #075ecb;
   text-underline-offset: .18em;
   text-decoration-color: #075ecb55;
 }
-.features a:hover, .faq a:hover { text-decoration-color: currentColor; }
+:is(.features, .faq, .license) a:hover { text-decoration-color: currentColor; }
 .faq {
   width: min(86vw, 46rem);
   margin: clamp(24px, 4vw, 54px) 0 3rem;
@@ -208,6 +208,15 @@ button, .download { touch-action: manipulation; -webkit-tap-highlight-color: tra
   line-height: 1.55;
 }
 .faq kbd { font: inherit; }
+.license {
+  width: var(--safe-width);
+  margin: 0;
+  color: #555761;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
 .display {
   padding: clamp(6px, .7vw, 10px);
   border-radius: clamp(22px, 2.5vw, 38px);
