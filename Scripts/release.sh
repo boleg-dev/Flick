@@ -105,14 +105,17 @@ echo "Ready to upload: dist/$dmg"
 
 if [[ "$publish" == --publish ]]; then
   check_release_source
-  gh release create "$tag" "dist/$dmg" --repo "$repo" --target "$commit" \
-    --title "Flick $version" --generate-notes
+  # The website links to /releases/latest/download/Flick.dmg.
+  asset=Flick.dmg
+  ln "dist/$dmg" "$work/$asset"
+  gh release create "$tag" "$work/$asset" --repo "$repo" --target "$commit" \
+    --title "Flick $version" --generate-notes --latest
   local_hash=$(shasum -a 256 "dist/$dmg" | cut -d ' ' -f 1)
-  remote_digest=$(gh release view "$tag" --repo "$repo" --json assets \
-    --jq ".assets[] | select(.name == \"$dmg\") | .digest")
+  remote_digest=$(gh release view --repo "$repo" --json tagName,assets \
+    --jq "select(.tagName == \"$tag\") | .assets[] | select(.name == \"$asset\") | .digest")
   if [[ "$remote_digest" != "sha256:$local_hash" ]]; then
-    echo "Published asset checksum could not be verified." >&2
+    echo "Could not verify $asset on the latest release ($tag)." >&2
     exit 1
   fi
-  echo "Published and verified $dmg at https://github.com/$repo/releases/tag/$tag"
+  echo "Published and verified $tag at https://github.com/$repo/releases/latest/download/$asset"
 fi

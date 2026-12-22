@@ -15,8 +15,9 @@ From a clean checkout at the matching version tag, save your notarization creden
 ```
 
 The script builds for Apple silicon and Intel, signs with Developer ID, submits
-the disk image to Apple, and staples and verifies the ticket. Upload the DMG
-printed at the end to GitHub Releases. If you have multiple Developer ID
+the disk image to Apple, and staples and verifies the ticket. If you publish
+manually, upload the finished DMG as `Flick.dmg` before marking the release
+as **Latest**. If you have multiple Developer ID
 Application certificates, set `SIGNING_IDENTITY` to the certificate name.
 Set `NOTARY_PROFILE` to use a different Keychain profile.
 
@@ -31,5 +32,8 @@ repository, run:
 ```
 
 This runs the tests, builds and notarizes the DMG with your Mac’s Keychain,
-then creates the version tag and GitHub Release and verifies the uploaded
-DMG’s SHA-256. Use a clean checkout and let the command create the tag.
+then creates the version tag and marks the GitHub release as **Latest**.
+The local installer keeps its versioned filename in `dist/`. GitHub gets
+`Flick.dmg` so the [website download](https://github.com/boleg-dev/Flick/releases/latest/download/Flick.dmg)
+automatically follows each release. The script verifies the latest tag and
+the uploaded DMG’s SHA-256. Use a clean checkout and let the command create the tag.
