@@ -8,7 +8,7 @@ Flick runs on Apple silicon and Intel Macs with macOS 14 or later. Accessibility
 
 ## Get started
 
-- [Interactive demo and FAQ](https://boleg-dev.github.io/Flick/)
+- [Interactive demo and FAQ](https://flick-mac.pages.dev/)
 - [Download Flick for Mac](https://github.com/boleg-dev/Flick/releases/latest/download/Flick.dmg)
 - [Installation and keyboard shortcuts](https://github.com/boleg-dev/Flick/blob/main/README.md)
 
