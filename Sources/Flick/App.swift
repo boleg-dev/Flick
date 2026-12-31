@@ -22,6 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private lazy var hotkeys = HotkeyMonitor { [weak self] in self?.session.handle($0) ?? false }
     private var statusItem: NSStatusItem?
     private var welcome: NSWindow?
+    @MainActor private lazy var feedback = FeedbackWindow()
     private var setupTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -119,8 +120,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
         menu.addItem(.separator())
 
+        menu.addItem(feedbackMenuItem())
         let quit = NSMenuItem(title: "Quit Flick", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
+    }
+
+    func feedbackMenuItem() -> NSMenuItem {
+        let item = NSMenuItem(title: "Send Feedback…", action: #selector(sendFeedback), keyEquivalent: "")
+        item.target = self
+        item.toolTip = "Send a private message to Flick’s developer"
+        return item
+    }
+
+    @MainActor @objc private func sendFeedback() {
+        feedback.show()
     }
 
     @objc private func showWindows() {
@@ -256,8 +269,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         let appItem = NSMenuItem()
         main.addItem(appItem)
         let appMenu = NSMenu()
+        appMenu.addItem(feedbackMenuItem())
+        appMenu.addItem(.separator())
         appMenu.addItem(NSMenuItem(title: "Quit Flick", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         appItem.submenu = appMenu
+
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        edit.addItem(.separator())
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        main.addItem(withTitle: "Edit", action: nil, keyEquivalent: "").submenu = edit
         NSApp.mainMenu = main
     }
 }

@@ -43,6 +43,8 @@ Enable **Show Window Size & Position** in Flick’s menu to show each window’s
 
 ## Support
 
+Choose **Send Feedback…** in Flick’s menu bar to send a bug report or suggestion without a GitHub account. Flick sends your message, category and a random report ID through Cloudflare to a private GitHub inbox. You can choose to include the Flick and macOS versions. Leave out personal or sensitive information.
+
 <a href="https://buymeacoffee.com/boleg"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="150"></a>
 
 ## For developers
